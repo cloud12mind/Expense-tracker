@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PulseWallet — AI Expense Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="auth-shell">
+
+  <!-- Left: brand panel with the "pulse" signature -->
+  <div class="auth-brand">
+    <div class="logo">💚 PulseWallet</div>
+
+    <div class="pitch">
+      <h1>Feel the pulse<br>of your spending.</h1>
+      <p>Log an expense and PulseWallet instantly figures out where it belongs, then shows you exactly where your money is really going — week by week, month by month.</p>
+
+      <div class="pulse-wrap">
+        <svg class="pulse-line" viewBox="0 0 400 60" preserveAspectRatio="none">
+          <path d="M0,30 L60,30 L80,10 L100,50 L120,5 L140,55 L160,30 L220,30 L240,15 L260,30 L400,30" />
+        </svg>
+      </div>
+    </div>
+
+    <div style="font-size:13px; opacity:0.7;">Built for anyone 16+ who wants to actually understand their money.</div>
+  </div>
+
+  <!-- Right: login / signup form -->
+  <div class="auth-form-side">
+    <div class="auth-card">
+
+      <div id="errorBanner" class="error-banner"></div>
+
+      <!-- LOGIN FORM -->
+      <form id="loginForm">
+        <h2>Welcome back</h2>
+        <p class="subtitle">Log in to see your latest spending pulse.</p>
+
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••">
+        </div>
+
+        <button type="submit" class="btn-primary">Log in</button>
+
+        <div class="form-toggle">
+          New here? <button type="button" id="showSignup">Create an account</button>
+        </div>
+      </form>
+
+      <!-- SIGNUP FORM -->
+      <form id="signupForm" style="display:none;">
+        <h2>Create your account</h2>
+        <p class="subtitle">Takes less than a minute — no card required.</p>
+
+        <div class="field">
+          <label for="signupName">Full name</label>
+          <input type="text" id="signupName" required placeholder="Alex Kumar">
+        </div>
+        <div class="field">
+          <label for="signupEmail">Email</label>
+          <input type="email" id="signupEmail" required placeholder="you@example.com">
+        </div>
+        <div class="field">
+          <label for="signupAge">Age</label>
+          <input type="number" id="signupAge" min="16" max="120" required placeholder="18">
+        </div>
+        <div class="field">
+          <label for="signupPassword">Password</label>
+          <input type="password" id="signupPassword" required minlength="6" placeholder="At least 6 characters">
+        </div>
+
+        <button type="submit" class="btn-primary">Create account</button>
+
+        <div class="form-toggle">
+          Already have an account? <button type="button" id="showLogin">Log in</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

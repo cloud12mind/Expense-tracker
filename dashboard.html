@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — PulseWallet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg class="pulse-mini" viewBox="0 0 90 28" preserveAspectRatio="none">
+      <path d="M0,14 L15,14 L20,4 L26,24 L32,2 L38,26 L44,14 L90,14" style="stroke:var(--brand); stroke-width:2.5; fill:none; stroke-linecap:round; stroke-linejoin:round;"/>
+    </svg>
+    <span>PulseWallet</span>
+  </div>
+  <div class="topbar-actions">
+    <span class="greeting" id="greeting">Hi there</span>
+    <button class="icon-btn" id="themeToggle" title="Toggle dark mode">🌙</button>
+    <button class="btn-secondary" id="logoutBtn">Log out</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="period-tabs" id="periodTabs">
+    <button data-period="week">This Week</button>
+    <button data-period="month" class="active">This Month</button>
+    <button data-period="year">This Year</button>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="grid grid-4" style="margin-bottom:20px;">
+    <div class="card stat-card">
+      <div class="label">Total spent</div>
+      <div class="value mono" id="statTotal">₹0</div>
+      <div class="delta" id="statDelta"></div>
+    </div>
+    <div class="card stat-card">
+      <div class="label">Top category</div>
+      <div class="value" id="statTop">—</div>
+      <div class="delta" id="statTopAmt"></div>
+    </div>
+    <div class="card stat-card">
+      <div class="label">Least category</div>
+      <div class="value" id="statLeast">—</div>
+      <div class="delta" id="statLeastAmt"></div>
+    </div>
+    <div class="card stat-card">
+      <div class="label">Monthly budget <button class="icon-btn" id="editBudgetBtn" style="width:22px;height:22px;font-size:11px;vertical-align:middle;">✎</button></div>
+      <div class="value mono" id="statBudget">Not set</div>
+      <div class="delta" id="statBudgetDelta"></div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="grid grid-2" style="margin-bottom:20px;">
+    <div class="card chart-card">
+      <h3 class="section-title">Where your money goes</h3>
+      <canvas id="categoryChart"></canvas>
+      <div class="empty-state" id="categoryEmpty" style="display:none;">No expenses logged for this period yet.</div>
+    </div>
+    <div class="card chart-card">
+      <h3 class="section-title">Spending trend</h3>
+      <canvas id="trendChart"></canvas>
+      <div class="empty-state" id="trendEmpty" style="display:none;">Nothing to plot yet — add an expense!</div>
+    </div>
+  </div>
+
+  <!-- Add expense -->
+  <div class="card" style="margin-bottom:20px;">
+    <h3 class="section-title">Add an expense</h3>
+    <form id="expenseForm" class="add-expense-form">
+      <div class="field" style="margin-bottom:0;">
+        <label for="expAmount">Amount (₹)</label>
+        <input type="number" id="expAmount" step="0.01" min="0.01" required placeholder="250">
+      </div>
+      <div class="field" style="margin-bottom:0; grid-column: span 1;">
+        <label for="expDescription">Description</label>
+        <input type="text" id="expDescription" placeholder="e.g. Dominos pizza with friends">
+      </div>
+      <div class="field" style="margin-bottom:0;">
+        <label for="expCategory">Category</label>
+        <select id="expCategory">
+          <option value="">Let PulseWallet guess</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary" style="width:auto; padding:12px 22px;">Add</button>
+    </form>
+    <div id="suggestChip" style="display:none;">
+      <span class="category-chip">🤖 Suggested: <span id="suggestedCategoryText"></span></span>
+    </div>
+  </div>
+
+  <!-- Expense list -->
+  <div class="card" style="margin-bottom:20px;">
+    <h3 class="section-title">Your expenses</h3>
+    <table class="expense-table" id="expenseTable">
+      <thead>
+        <tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th></th></tr>
+      </thead>
+      <tbody id="expenseTableBody"></tbody>
+    </table>
+    <div class="empty-state" id="expenseEmpty" style="display:none;">No expenses in this period yet — add your first one above.</div>
+  </div>
+
+  <!-- Insights -->
+  <div class="card">
+    <h3 class="section-title">💡 Insights & report</h3>
+    <div id="insightsFeed"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
