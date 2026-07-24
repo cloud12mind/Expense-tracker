@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const requireAuth = require('../middleware/auth');
+const requireAuth = require('./auth');
 const {
   getCategories,
   suggest,
@@ -8,7 +8,7 @@ const {
   getExpenses,
   updateExpense,
   deleteExpense
-} = require('../controllers/expenseController');
+} = require('./expenseController');
 
 router.use(requireAuth);
 
