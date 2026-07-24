@@ -3,10 +3,9 @@ const cors = require('cors');
 const path = require('path');
 require('dotenv').config();
 
-const authRoutes = require('./routes/authRoutes');
-const expenseRoutes = require('./routes/expenseRoutes');
-const analyticsRoutes = require('./routes/analyticsRoutes');
-
+const authRoutes = require('./authRoutes');
+const expenseRoutes = require('./expenseRoutes');
+const analyticsRoutes = require('./analyticsRoutes');
 const app = express();
 
 app.use(cors());
