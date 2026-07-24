@@ -1,8 +1,7 @@
 const express = require('express');
 const router = express.Router();
-const requireAuth = require('../middleware/auth');
-const { getSummary, getReport, getBudget, setBudget } = require('../controllers/analyticsController');
-
+const requireAuth = require('./auth');
+const { getSummary, getReport, getBudget, setBudget } = require('./analyticsController');
 router.use(requireAuth);
 
 router.get('/summary', getSummary);
